@@ -1,0 +1,57 @@
+# OS-generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# Browser automation artifacts
+.playwright-mcp/
+# Environment files (keep the empty templates)
+.env*
+!.env.example
+!*.env.example
+
+# Secrets, credentials, keys
+*.secrets.env
+*.secret
+*.secrets
+*.secrets.json
+secrets.json
+credentials.json
+service-account*.json
+*.pem
+*.key
+*.pfx
+*.p12
+*.cer
+*.crt
+*.jks
+*.keystore
+id_rsa*
+id_ed25519*
+*.ppk
+.netrc
+.npmrc
+.pypirc
+
+# Azure / azd / Terraform state and local settings
+.azure/
+*.publishsettings
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.auto.tfvars
+.terraform/
+crash.log
+local.settings.json
+appsettings.Development.json
+appsettings.Local.json
+
+# Local app state (GUI settings, session artifacts)
+local/
+*.log

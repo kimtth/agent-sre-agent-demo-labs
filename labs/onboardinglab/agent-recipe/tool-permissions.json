@@ -1,0 +1,26 @@
+{
+  "allow": [
+    "GetAzCliHelp",
+    "RunAzCliReadCommands",
+    "QueryAppInsightsUsingAppId",
+    "ReadFile",
+    "ListDir",
+    "FileSearch",
+    "GrepSearch",
+    "read_skill_file",
+    "system-mcp-monitor/*"
+  ],
+  "ask": [
+    "RunAzCliWriteCommands"
+  ],
+  "deny": [
+    "RunKubectlWriteCommand",
+    "RunInTerminal",
+    "Terminal",
+    "CreateFile",
+    "CreateDirectory",
+    "SaveFileToBlob",
+    "ReplaceStringInFile",
+    "MultiReplaceStringInFile"
+  ]
+}

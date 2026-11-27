@@ -1,0 +1,92 @@
+{
+  "_description": "Expected base configuration for the Azure SRE Agent onboarding lab.",
+  "_scenario": "onboardinglab-base",
+  "allowAdditionalResources": true,
+  "strictVerification": true,
+  "agent": {
+    "accessLevel": "Low",
+    "actionMode": "Review",
+    "upgradeChannel": "Preview",
+    "defaultModelProvider": "{{modelProvider}}",
+    "incidentPlatform": "AzMonitor"
+  },
+  "connectors": [
+    {
+      "name": "app-insights",
+      "type": "AppInsights"
+    }
+  ],
+  "knowledgeSources": [
+    "onboardinglab-architecture-md",
+    "onboardinglab-incident-r-2bcbfae"
+  ],
+  "managedConnectors": [],
+  "skills": [
+    "sre-agent-self-configure",
+    "onboarding-lab-guide",
+    "onboarding-health-check"
+  ],
+  "skillDetails": [
+    {
+      "name": "sre-agent-self-configure",
+      "tools": [
+        "GetAzCliHelp",
+        "RunAzCliReadCommands",
+        "RunAzCliWriteCommands"
+      ],
+      "requireDescription": true,
+      "requireContent": true
+    },
+    {
+      "name": "onboarding-lab-guide",
+      "tools": [],
+      "requireDescription": true,
+      "requireContent": true
+    },
+    {
+      "name": "onboarding-health-check",
+      "tools": [
+        "QueryAppInsightsUsingAppId"
+      ],
+      "requireDescription": true,
+      "requireContent": true
+    }
+  ],
+  "subagents": [],
+  "hooks": [
+    "evidence-checklist"
+  ],
+  "commonPrompts": [
+    "onboardinglab-safety"
+  ],
+  "scheduledTasks": [],
+  "responsePlans": [],
+  "repos": [],
+  "repoBranches": {},
+  "toolPermissions": {
+    "allow": [
+      "GetAzCliHelp",
+      "RunAzCliReadCommands",
+      "QueryAppInsightsUsingAppId",
+      "ReadFile",
+      "ListDir",
+      "FileSearch",
+      "GrepSearch",
+      "read_skill_file",
+      "system-mcp-monitor/*"
+    ],
+    "ask": [
+      "RunAzCliWriteCommands"
+    ],
+    "deny": [
+      "RunKubectlWriteCommand",
+      "RunInTerminal",
+      "Terminal",
+      "CreateFile",
+      "CreateDirectory",
+      "SaveFileToBlob",
+      "ReplaceStringInFile",
+      "MultiReplaceStringInFile"
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+[project]
+name = "monitoring-gui"
+version = "0.1.0"
+description = "Desktop controller for the onboarding lab's Azure SRE Agent"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+monitoring-gui = "monitoring_gui.app:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

@@ -1,0 +1,5 @@
+name: sre-agent
+spec:
+  url: "{{githubRepo}}"
+  branch: main
+  description: Participant-owned sre-agent fork containing the onboarding lab
