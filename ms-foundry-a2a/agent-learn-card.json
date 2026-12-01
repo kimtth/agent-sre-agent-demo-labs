@@ -1,0 +1,11 @@
+{
+  "description": "Read-only Microsoft Learn documentation assistant. Use for explicit Microsoft Learn lookup requests. Send public product questions only, not private incident data.",
+  "version": "1.0",
+  "skills": [
+    {
+      "id": "search-microsoft-learn",
+      "name": "Search Microsoft Learn",
+      "description": "Search official public documentation through Microsoft Learn MCP and return an answer with source links."
+    }
+  ]
+}

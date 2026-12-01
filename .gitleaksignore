@@ -1,0 +1,18 @@
+# Baseline only: these blobs match microsoft/sre-agent at 0465e386e53e9efaec4b0bf2e9c8b5be890c752f.
+# PagerDuty example validity was not tested. Do not ignore new findings by path or rule.
+
+# Initial template import
+fbc542c6fff5f8118f048351c69619ea9fe7a6b1:sreagent-templates/bin/ps/Telemetry.ps1:generic-api-key:12
+fbc542c6fff5f8118f048351c69619ea9fe7a6b1:sreagent-templates/bin/telemetry.sh:generic-api-key:13
+fbc542c6fff5f8118f048351c69619ea9fe7a6b1:sreagent-templates/recipes/pagerduty-law-vmcosmos/README.md:generic-api-key:24
+fbc542c6fff5f8118f048351c69619ea9fe7a6b1:sreagent-templates/recipes/pagerduty-law-vmcosmos/README.md:generic-api-key:34
+
+# Local checkpoint copies of the same upstream blobs
+0d51762382168c518032885074df8943824cf33e:sreagent-templates/bin/ps/Telemetry.ps1:generic-api-key:12
+0d51762382168c518032885074df8943824cf33e:sreagent-templates/bin/telemetry.sh:generic-api-key:13
+0d51762382168c518032885074df8943824cf33e:sreagent-templates/recipes/pagerduty-law-vmcosmos/README.md:generic-api-key:24
+0d51762382168c518032885074df8943824cf33e:sreagent-templates/recipes/pagerduty-law-vmcosmos/README.md:generic-api-key:34
+370502b0059269d326e86ec96dbfec1be9038f47:sreagent-templates/bin/ps/Telemetry.ps1:generic-api-key:12
+370502b0059269d326e86ec96dbfec1be9038f47:sreagent-templates/bin/telemetry.sh:generic-api-key:13
+370502b0059269d326e86ec96dbfec1be9038f47:sreagent-templates/recipes/pagerduty-law-vmcosmos/README.md:generic-api-key:24
+370502b0059269d326e86ec96dbfec1be9038f47:sreagent-templates/recipes/pagerduty-law-vmcosmos/README.md:generic-api-key:34

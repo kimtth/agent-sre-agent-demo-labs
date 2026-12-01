@@ -1,6 +1,6 @@
 # Azure SRE Agent — Demo Labs
 
-Hands-on demo environment for [Azure SRE Agent](https://aka.ms/sreagent). One shared SRE agent (`sre-agt-run`) watches two sample workloads, and a desktop GUI and a Microsoft Foundry agent-to-agent (A2A) demo sit alongside them.
+Hands-on demo environment for [Azure SRE Agent](https://aka.ms/sreagent). One shared SRE agent (`SRE_AGENT_NAME`) watches two sample workloads, and a desktop GUI and a Microsoft Foundry agent-to-agent (A2A) demo sit alongside them.
 
 Derived from [microsoft/sre-agent](https://github.com/microsoft/sre-agent) (see [LICENSE](LICENSE)).
 
@@ -20,8 +20,8 @@ Derived from [microsoft/sre-agent](https://github.com/microsoft/sre-agent) (see 
 
 ```mermaid
 flowchart LR
-  subgraph rg["Resource group (sre-agent)"]
-    agent["sre-agt-run<br/>SRE Agent (Review mode)"]
+  subgraph rg["Resource group (AZURE_RESOURCE_GROUP)"]
+    agent["SRE_AGENT_NAME<br/>SRE Agent (Review mode)"]
     law["sre-law-*<br/>Log Analytics"]
     obd["obd-*<br/>Ticketing App"]
     stl["stl-*<br/>Grubify API"]
@@ -31,7 +31,7 @@ flowchart LR
   obd -- alert --> agent
   stl -- alert --> agent
   agent -- query --> law
-  agent -- A2A --> foundry["Microsoft Foundry<br/>sre-a2a-foundry-agent"]
+  agent -- A2A --> foundry["Microsoft Foundry<br/>FOUNDRY_AGENT_NAME"]
   agent -. code analysis .-> gh["GitHub (Grubify fork)"]
 ```
 
@@ -52,7 +52,7 @@ Prerequisites: Azure CLI (`az`), Azure Developer CLI (`azd`), PowerShell 7, Git 
    Copy-Item .env.example .env
    . .\scripts\load-env.ps1     # load it into the current PowerShell session
    ```
-2. **Deploy the shared agent** — see [`sreagent-templates/`](sreagent-templates/) (Bicep entry point: `bicep/main.bicep`). It creates `sre-agt-run`, the shared workspace, and the identity.
+2. **Deploy the shared agent** — see [`sreagent-templates/`](sreagent-templates/) (Bicep entry point: `bicep/main.bicep`). It creates the shared agent, workspace, and identity. Set `SRE_AGENT_NAME` to the deployed agent's name.
 3. **Deploy the labs** into the same resource group:
    - Onboarding Lab — [`labs/onboardinglab/docs/setup.md`](labs/onboardinglab/docs/setup.md)
    - Starter Lab — [`labs/starter-lab/README.md`](labs/starter-lab/README.md) (needs `STARTER_RESOURCE_GROUP`, `STARTER_LOG_ANALYTICS_ID`, `SRE_AGENT_NAME`, `SRE_AGENT_ENDPOINT` in the azd environment)

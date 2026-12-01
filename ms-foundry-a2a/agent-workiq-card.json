@@ -1,0 +1,11 @@
+{
+  "description": "Read-only WorkIQ Word assistant. Use only when explicitly asked to read or summarize a Word document through WorkIQ. Requires the document's OneDrive or SharePoint sharing URL and delegated user authentication. Does not investigate live Azure incidents or modify documents.",
+  "version": "1.0",
+  "skills": [
+    {
+      "id": "read-word-document",
+      "name": "Read Word document",
+      "description": "Read a supplied Word document sharing URL through WorkIQ Word MCP and answer from the retrieved content with its source URL. Report authentication or access failures without inventing content."
+    }
+  ]
+}

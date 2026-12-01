@@ -48,16 +48,22 @@ def _post(url: str, body: dict) -> dict:
         return json.load(resp)
 
 
-def create() -> None:
-    body = json.loads((Path(__file__).parent / "agent.json").read_text(encoding="utf-8"))
-    result = _post(f"{PROJECT}/agents/{AGENT}/versions?api-version=v1", body)
+def create(agent_name: str = AGENT, definition: Path = Path(__file__).with_name("agent.json")) -> None:
+    body = json.loads(definition.read_text(encoding="utf-8"))
+    for tool in body["definition"].get("tools", []):
+        if tool.get("project_connection_id") == "${FOUNDRY_WORKIQ_CONNECTION_ID}":
+            connection_id = os.environ.get("FOUNDRY_WORKIQ_CONNECTION_ID", "").strip()
+            if not connection_id:
+                raise ValueError("Set FOUNDRY_WORKIQ_CONNECTION_ID in the repo-root .env.")
+            tool["project_connection_id"] = connection_id
+    result = _post(f"{PROJECT}/agents/{agent_name}/versions?api-version=v1", body)
     print(f"created {result['name']} version {result['version']}")
 
 
-def ask(message: str) -> str:
+def ask(message: str, agent_name: str = AGENT) -> str:
     result = _post(
         f"{PROJECT}/openai/v1/responses",
-        {"input": message, "agent_reference": {"type": "agent_reference", "name": AGENT}},
+        {"input": message, "agent_reference": {"type": "agent_reference", "name": agent_name}},
     )
     for item in result["output"]:
         if item["type"] == "message":
@@ -68,14 +74,17 @@ def ask(message: str) -> str:
 def main() -> int:
     parser = argparse.ArgumentParser()
     sub = parser.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("create")
+    create_p = sub.add_parser("create")
+    create_p.add_argument("--definition", type=Path, default=Path(__file__).with_name("agent.json"))
     ask_p = sub.add_parser("ask")
     ask_p.add_argument("message", nargs="?", default="Who are you?")
+    for command in (create_p, ask_p):
+        command.add_argument("--agent-name", default=AGENT)
     args = parser.parse_args()
     if args.cmd == "create":
-        create()
+        create(args.agent_name, args.definition)
     else:
-        print(ask(args.message))
+        print(ask(args.message, args.agent_name))
     return 0
 
 
